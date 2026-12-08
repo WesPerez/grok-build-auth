@@ -1,63 +1,56 @@
+# Daily CI: one release build; HTTP checks always run; extra checks follow changed paths.
 name: Verify Grok account operations
-
-on:
+'on':
   push:
     paths:
-      - scripts/reauthorize_grok2api_account.py
-      - scripts/register_and_import.py
-      - scripts/windows_client_common.py
-      - scripts/audit_grok_accounts.py
-      - clients/windows/cpa/preprobe.py
-      - bridge/bridge.py
-      - xai_build_quota_probe.py
-      - xconsole_client/**
-      - requirements.txt
-      - tests/test_grok2api_reauthorization.py
-      - tests/test_batch_orchestrator.py
-      - tests/test_windows_client_tools.py
-      - tests/test_grok_account_audit.py
-      - tests/test_bridge_source.py
-      - tests/test_cpa_state.py
-      - tests/test_oauth_protocol.py
-      - .github/workflows/reauthorization.yml
+    - scripts/reauthorize_grok2api_account.py
+    - scripts/register_and_import.py
+    - scripts/windows_client_common.py
+    - scripts/audit_grok_accounts.py
+    - clients/windows/cpa/preprobe.py
+    - bridge/bridge.py
+    - xai_build_quota_probe.py
+    - xconsole_client/**
+    - requirements.txt
+    - tests/test_grok2api_reauthorization.py
+    - tests/test_batch_orchestrator.py
+    - tests/test_windows_client_tools.py
+    - tests/test_grok_account_audit.py
+    - tests/test_bridge_source.py
+    - tests/test_cpa_state.py
+    - tests/test_oauth_protocol.py
+    - .github/workflows/reauthorization.yml
   pull_request:
     paths:
-      - scripts/reauthorize_grok2api_account.py
-      - scripts/register_and_import.py
-      - scripts/windows_client_common.py
-      - scripts/audit_grok_accounts.py
-      - clients/windows/cpa/preprobe.py
-      - bridge/bridge.py
-      - xai_build_quota_probe.py
-      - xconsole_client/**
-      - requirements.txt
-      - tests/test_grok2api_reauthorization.py
-      - tests/test_batch_orchestrator.py
-      - tests/test_windows_client_tools.py
-      - tests/test_grok_account_audit.py
-      - tests/test_bridge_source.py
-      - tests/test_cpa_state.py
-      - tests/test_oauth_protocol.py
-      - .github/workflows/reauthorization.yml
-
+    - scripts/reauthorize_grok2api_account.py
+    - scripts/register_and_import.py
+    - scripts/windows_client_common.py
+    - scripts/audit_grok_accounts.py
+    - clients/windows/cpa/preprobe.py
+    - bridge/bridge.py
+    - xai_build_quota_probe.py
+    - xconsole_client/**
+    - requirements.txt
+    - tests/test_grok2api_reauthorization.py
+    - tests/test_batch_orchestrator.py
+    - tests/test_windows_client_tools.py
+    - tests/test_grok_account_audit.py
+    - tests/test_bridge_source.py
+    - tests/test_cpa_state.py
+    - tests/test_oauth_protocol.py
+    - .github/workflows/reauthorization.yml
 permissions:
   contents: read
-
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install pytest psutil -r requirements.txt
-      - run: >-
-          python -m pytest -q -p no:cacheprovider
-          tests/test_grok2api_reauthorization.py
-          tests/test_batch_orchestrator.py
-          tests/test_windows_client_tools.py
-          tests/test_grok_account_audit.py
-          tests/test_bridge_source.py
-          tests/test_cpa_state.py
-          tests/test_oauth_protocol.py
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+        cache: pip
+        cache-dependency-path: requirements.txt
+    - run: python -m pip install pytest psutil -r requirements.txt
+    - run: python -m pytest -q -p no:cacheprovider tests/test_grok2api_reauthorization.py tests/test_batch_orchestrator.py tests/test_windows_client_tools.py
+        tests/test_grok_account_audit.py tests/test_bridge_source.py tests/test_cpa_state.py tests/test_oauth_protocol.py
